@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLOSET RARO | Seu Estilo é Único — Brechó Online & Curadoria</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        raro: {
+                            burgundy: '#7A1C1C',
+                            terracotta: '#9E4742',
+                            gold: '#B89758',
+                            silk: '#F9F8F6',
+                            black: '#0A0A0A',
+                            gray: '#F4F4F4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Customizações estilo editorial Bershka */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 28s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+        /* Scrollbar minimalista */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffffff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #111111;
+        }
+        .product-card:hover .quick-add-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body class="bg-white text-raro-black font-sans antialiased selection:bg-raro-burgundy selection:text-white overflow-x-hidden">
+
+    <!-- 1. TOP TICKER / BARRA DE ANÚNCIOS (ESTILO BERSHKA) -->
+    <div class="bg-raro-black text-white text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase py-2 overflow-hidden border-b border-neutral-800 relative z-50">
+        <div class="animate-marquee flex items-center space-x-10">
+            <span>PEÇAS ÚNICAS • 1/1 NO ACERVO</span>
+            <span class="text-raro-gold">★</span>
+            <span>CURADORIA EXCLUSIVA & SUSTENTÁVEL</span>
+            <span class="text-raro-gold">★</span>
+            <span>CADA ROUPA TEM UMA HISTÓRIA E GANHA UM NOVO SIGNIFICADO</span>
+            <span class="text-raro-gold">★</span>
+            <span>CUPOM PRIMEIRA COMPRA: RARO10 (10% OFF)</span>
+            <span class="text-raro-gold">★</span>
+            <span>ENVIO PARA TODO O BRASIL</span>
+            <span class="text-raro-gold">★</span>
+            <!-- Duplicação para loop contínuo -->
+            <span>PEÇAS ÚNICAS • 1/1 NO ACERVO</span>
+            <span class="text-raro-gold">★</span>
+            <span>CURADORIA EXCLUSIVA & SUSTENTÁVEL</span>
+            <span class="text-raro-gold">★</span>
+            <span>CADA ROUPA TEM UMA HISTÓRIA E GANHA UM NOVO SIGNIFICADO</span>
+            <span class="text-raro-gold">★</span>
+            <span>CUPOM PRIMEIRA COMPRA: RARO10 (10% OFF)</span>
+            <span class="text-raro-gold">★</span>
+            <span>ENVIO PARA TODO O BRASIL</span>
+            <span class="text-raro-gold">★</span>
+        </div>
+    </div>
+
+    <!-- 2. HEADER FIXO MINIMALISTA (ESTILO BERSHKA) -->
+    <header id="main-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200 transition-all duration-300">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+            
+            <!-- Esquerda: Menu Hambúrguer + Links Rápidos Desktop -->
+            <div class="flex items-center space-x-6 flex-1">
+                <button onclick="toggleMenuDrawer()" aria-label="Abrir Menu" class="p-2 -ml-2 hover:opacity-60 transition flex items-center space-x-2.5">
+                    <svg class="w-6 h-6 stroke-[1.6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-linejoin="miter" d="M3 7h18M3 12h14M3 17h18"/>
+                    </svg>
+                    <span class="hidden lg:inline text-xs font-bold tracking-[0.15em] uppercase">MENU</span>
+                </button>
+
+                <nav class="hidden xl:flex items-center space-x-6 text-xs font-semibold tracking-[0.12em] uppercase">
+                    <a href="#vitrine" onclick="filterProducts('all')" class="hover:text-raro-burgundy transition">DROP #01</a>
+                    <!-- Onde: Logo Oficial Closet Raro com Monograma CR -->
+            <div class="flex-shrink-0 flex items-center justify-center">
+                <a href="#" class="group flex flex-col items-center text-center">
+                    <div class="relative flex items-center justify-center leading-none">
+                        <span class="font-serif font-bold text-2xl sm:text-3xl tracking-tight text-raro-burgundy">Closet</span>
+                        <span class="mx-1 font-serif italic font-bold text-lg sm:text-xl text-raro-gold border border-raro-gold/60 rounded-full w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center text-[11px] sm:text-xs shadow-xs">CR</span>
+                        <span class="font-serif font-bold text-2xl sm:text-3xl tracking-tight text-raro-burgundy">Raro</span>
+                    </div>
+                    <span class="text-[8px] sm:text-[9px] uppercase tracking-[0.28em] text-neutral-500 font-medium mt-0.5">BRECHÓ & CURADORIA</span>
+                </a>
+            </div>
+
+            <!-- Direita: Busca, Favoritos e Sacola -->
+            <div class="flex items-center justify-end space-x-2 sm:space-x-5 flex-1">
+                <!-- Botão Carregar Fotos Locais (Útil para Apresentação TCC) -->
+                <button onclick="document.getElementById('bulk-photo-input').click()" title="Selecionar fotos do computador para visualizar na hora" class="hidden sm:flex items-center space-x-1.5 border border-neutral-300 hover:border-black px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="1.8" d="M4 16v2h16v-2M12 4v11m0-11l-4 4m4-4l4 4"/></svg>
+                    <span>FOTOS</span>
+                </button>
+                <input type="file" id="bulk-photo-input" multiple accept="image/*" onchange="handleBulkPhotoUpload(event)" class="hidden">
+
+                <!-- Busca Expandível -->
+                <div class="relative flex items-center">
+                    <input type="text" id="search-input" onkeyup="handleSearch(this.value)" placeholder="BUSCAR PEÇA..." 
+                        class="w-0 opacity-0 focus:w-36 sm:focus:w-48 focus:opacity-100 transition-all duration-300 border-b border-black text-xs uppercase tracking-wider py-1 px-2 outline-none bg-transparent">
+                    <button onclick="focusSearch()" aria-label="Buscar" class="p-2 hover:opacity-60 transition flex items-center space-x-1.5">
+                        <svg class="w-5 h-5 stroke-[1.6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path stroke-linecap="square" d="M20 20l-3.5-3.5"/>
+                        </svg>
+                        <span class="hidden md:inline text-[11px] font-semibold tracking-[0.12em] uppercase">BUSCAR</span>
+                    </button>
+                </div>
+
+                <!-- Wishlist / Favoritos -->
+                <button onclick="toggleWishlistModal()" aria-label="Favoritos" class="p-2 hover:opacity-60 transition relative">
+                    <svg class="w-5 h-5 stroke-[1.6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" d="M12 20.5l-1.45-1.32C5.4 14.36 2 11.28 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.78-3.4 6.86-8.55 11.68L12 20.5z"/>
+                    </svg>
+                    <span id="wishlist-count" class="hidden absolute top-1 right-0.5 bg-raro-burgundy text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+
+                <!-- Sacola de Compras -->
+                <button onclick="toggleCartDrawer()" aria-label="Sacola" class="p-2 -mr-2 hover:opacity-60 transition relative flex items-center space-x-1.5">
+                    <div class="relative">
+                        <svg class="w-5 h-5 stroke-[1.6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" d="M5 7h14l1 13H4L5 7z"/>
+                            <path d="M9 7V5a3 3 0 016 0v2"/>
+                        </svg>
+                        <span id="cart-count" class="absolute -top-1.5 -right-2 bg-raro-black text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </div>
+                    <span class="hidden md:inline text-[11px] font-semibold tracking-[0.12em] uppercase">SACOLA</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HERO BANNER EDITORIAL FULL-SCREEN (ESTILO BERSHKA CAMPAIGN) -->
+    <section class="relative w-full min-h-[82vh] lg:min-h-[88vh] bg-raro-silk grid grid-cols-1 lg:grid-cols-12 border-b border-neutral-200 overflow-hidden">
+        
+        <!-- Lado Esquerdo: Visual Editorial da Marca com Logo Oficial -->
+        <div class="lg:col-span-7 relative min-h-[46vh] lg:min-h-full bg-[#9b4b45] overflow-hidden flex items-center justify-center group">
+            <img id="hero-logo-img" src="WhatsApp Image 2026-11-26 at 19.38.03.jpg" 
+                 alt="Closet Raro - Seu estilo é único" 
+                 onerror="this.style.display='none'; document.getElementById('hero-fallback').classList.remove('hidden');"
+                 class="w-full h-full object-cover object-center scale-105 hover:scale-100 transition-transform duration-1000">
+            
+            <!-- Botão para trocar foto da capa/logo -->
+            <button onclick="triggerSingleUpload('hero')" title="Alterar foto da capa" class="absolute top-4 right-4 z-30 bg-white/95 hover:bg-black hover:text-white text-black px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest border border-black/15 shadow-sm flex items-center space-x-1.5 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="1.8" d="M3 9a2 2 0 012-2h2l2-2h6l2 2h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+                <span>FOTO CAPA</span>
+            </button>
+
+            <!-- Arte Editorial Oficial da Logo (Terracota + Bordô + Dourado) -->
+            <div id="hero-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-10 bg-gradient-to-br from-[#a85852] via-[#984640] to-[#7a312c] text-center relative overflow-hidden">
+                <!-- Feixes de luz diagonal simulando a foto original -->
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(255,235,220,0.22),transparent_60%)] pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col items-center">
+                    <div class="relative select-none">
+                        <p class="font-serif text-6xl sm:text-8xl font-bold text-[#6e0f0f] drop-shadow-[2px_4px_6px_rgba(0,0,0,0.45)] leading-[0.85] tracking-tight">Closet</p>
+                        <!-- Monograma CR Dourado Entrelaçado -->
+                        <div class="my-[-8px] sm:my-[-12px] relative z-20 inline-flex items-center justify-center">
+                            <span class="font-serif text-3xl sm:text-4xl font-bold text-[#d4af37] drop-shadow-[1px_2px_3px_rgba(0,0,0,0.5)] tracking-tighter">CR</span>
+                        </div>
+                        <p class="font-serif text-6xl sm:text-8xl font-bold text-[#6e0f0f] drop-shadow-[2px_4px_6px_rgba(0,0,0,0.45)] leading-[0.85] tracking-tight">Raro</p>
+                    </div>
+                    <p class="font-serif text-2xl sm:text-3xl font-semibold text-[#dfc16d] drop-shadow-[1px_2px_4px_rgba(0,0,0,0.45)] mt-5 tracking-wide">seu estilo e único</p>
+                </div>
+            </div>
+
+            <!-- Selo Urbano Flutuante Estilo Bershka -->
+            <div class="absolute bottom-5 left-5 sm:bottom-8 sm:left-8 bg-white/95 backdrop-blur-xs px-4 py-2 border border-black/10">
+                <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-raro-black">DROP 01 / COLEÇÃO DE ESTREIA</p>
+                <p class="text-[11px] text-neutral-600 font-medium">9 Peças Exclusivas • Garimpadas 1 a 1</p>
+            </div>
+        </div>
+
+        <!-- Lado Direito: Manifesto Editorial & CTA -->
+        <div class="lg:col-span-5 flex flex-col justify-between p-6 sm:p-12 lg:p-16 bg-white">
+            <div class="flex items-center justify-between text-[11px] font-bold tracking-[0.18em] uppercase text-neutral-400">
+                <span>PROJETO TCC • MODA CIRCULAR</span>
+                <span class="text-raro-burgundy">EST. 2026</span>
+            </div>
+
+            <div class="my-10 lg:my-0">
+                <span class="inline-block bg-raro-burgundy text-white text-[10px] font-bold tracking-[0.22em] uppercase px-3 py-1 mb-5">
+                    EXCLUSIVIDADE • ESTILO • SUSTENTABILIDADE
+                </span>
+                <h1 class="text-4xl sm:text-6xl xl:text-[64px] font-extrabold tracking-tight uppercase leading-[0.95] text-raro-black mb-6">
+                    SEU ESTILO <br>
+                    <span class="font-serif italic font-normal text-raro-burgundy lowercase text-5xl sm:text-7xl">é único.</span>
+                </h1>
+                <p class="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-md mb-8 font-normal">
+                    Mais do que um brechó online: uma curadoria autoral de peças únicas e selecionadas. Acreditamos que <strong>cada roupa carrega uma história</strong> e merece ganhar um novo significado no seu guarda-roupa.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="#vitrine" class="bg-raro-black text-white text-xs font-bold tracking-[0.2em] uppercase px-8 py-4 text-center hover:bg-raro-burgundy transition-colors duration-300">
+                        EXPLORAR ACERVO (9)
+                    </a>
+                    <a href="#manifesto" class="border border-raro-black text-raro-black text-xs font-bold tracking-[0.2em] uppercase px-7 py-4 text-center hover:bg-neutral-100 transition-colors duration-300">
+                        NOSSA HISTÓRIA
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mini Indicadores de Impacto -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-neutral-200">
+                <div>
+                    <p class="text-lg sm:text-xl font-extrabold tracking-tight">100%</p>
+                    <p class="text-[10px] uppercase tracking-wider text-neutral-500">Peças Únicas (1/1)</p>
+                </div>
+                <div>
+                    <p class="text-lg sm:text-xl font-extrabold tracking-tight text-raro-burgundy">-20.000L</p>
+                    <p class="text-[10px] uppercase tracking-wider text-neutral-500">Água Poupada</p>
+                </div>
+                <div>
+                    <p class="text-lg sm:text-xl font-extrabold tracking-tight">CURADORIA</p>
+                    <p class="text-[10px] uppercase tracking-wider text-neutral-500">Higienizada & Pronta</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. BARRA DE FILTROS E CATEGORIAS (ESTILO BERSHKA) -->
+    <section id="vitrine" class="max-w-[1600px] mx-auto px-4 sm:px-8 pt-12 pb-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-neutral-200 pb-5">
+            <div>
+                <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-raro-burgundy mb-1">ACERVO DISPONÍVEL</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight uppercase">CURADORIA DROP #01</h2>
+            </div>
+
+            <!-- Filtros Horizontais Estilo Bershka -->
+            <div class="flex items-center space-x-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar" id="category-filters">
+                <button onclick="filterProducts('all')" data-cat="all" class="filter-btn active-filter bg-raro-black text-white text-[11px] font-bold tracking-[0.15em] uppercase px-4 py-2.5 whitespace-nowrap transition">
+                    TUDO (9)
+                </button>
+                <button onclick="filterProducts('Partes de Cima')" data-cat="Partes de Cima" class="filter-btn bg-neutral-100 text-raro-black hover:bg-neutral-200 text-[11px] font-bold tracking-[0.15em] uppercase px-4 py-2.5 whitespace-nowrap transition">
+                    PARTES DE CIMA (2)
+                </button>
+                <button onclick="filterProducts('Partes de Baixo')" data-cat="Partes de Baixo" class="filter-btn bg-neutral-100 text-raro-black hover:bg-neutral-200 text-[11px] font-bold tracking-[0.15em] uppercase px-4 py-2.5 whitespace-nowrap transition">
+                    PARTES DE BAIXO (4)
+                </button>
+                <button onclick="filterProducts('Acessórios')" data-cat="Acessórios" class="filter-btn bg-neutral-100 text-raro-black hover:bg-neutral-200 text-[11px] font-bold tracking-[0.15em] uppercase px-4 py-2.5 whitespace-nowrap transition">
+                    ACESSÓRIOS (3)
+                </button>
+            </div>
+
+            <!-- Ordenação -->
+            <div class="flex items-center space-x-2">
+                <label for="sort-select" class="text-[11px] font-bold tracking-[0.12em] uppercase text-neutral-500">ORDENAR:</label>
+                <select id="sort-select" onchange="sortProducts(this.value)" class="text-[11px] font-bold tracking-[0.1em] uppercase bg-transparent border border-neutral-300 px-3 py-2 outline-none focus:border-black cursor-pointer">
+                    <option value="featured">CURADORIA</option>
+                    <option value="price-asc">MENOR PREÇO</option>
+                    <option value="price-desc">MAIOR PREÇO</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. VITRINE / GRID DE PRODUTOS (ESTILO BERSHKA 4 COLUNAS) -->
+    <main class="max-w-[1600px] mx-auto px-4 sm:px-8 pb-20">
+        <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-12">
+            <!-- Os 8 produtos serão renderizados via JavaScript com interatividade completa -->
+        </div>
+
+        <!-- Estado Vazio de Busca -->
+        <div id="empty-search" class="hidden py-20 text-center">
+            <p class="text-sm font-bold uppercase tracking-widest text-neutral-500 mb-4">Nenhuma peça encontrada com esse termo.</p>
+            <button onclick="resetFilters()" class="bg-raro-black text-white text-xs font-bold uppercase tracking-widest px-6 py-3">VER TODAS AS 9 PEÇAS</button>
+        </div>
+    </main>
+
+    <!-- 6. SEÇÃO EDITORIAL / MANIFESTO SUSTENTABILIDADE & CONCEITO TCC -->
+    <section id="manifesto" class="bg-raro-silk border-t border-b border-neutral-200 py-16 sm:py-24">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+                
+                <!-- Coluna Visual com a Logo Clara -->
+                <div class="lg:col-span-5 relative">
+                    <div class="aspect-[4/5] bg-white border border-neutral-200 overflow-hidden relative shadow-sm">
+                        <img id="manifesto-logo-img" src="WhatsApp Image 2026-11-26 at 19.38.03 (1).jpeg" 
+                             alt="Identidade Visual Closet Raro" 
+                             onerror="this.style.display='none'; document.getElementById('manifesto-logo-fallback').classList.remove('hidden');"
+                             class="w-full h-full object-cover object-center">
+                        
+                        <div id="manifesto-logo-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 bg-gradient-to-br from-[#faf9f7] via-[#ebe8e3] to-[#dcd8d0] text-center relative">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.8),transparent_60%)] pointer-events-none"></div>
+                            <div class="relative z-10 select-none">
+                                <span class="block font-serif text-6xl sm:text-7xl font-bold text-[#7A1C1C] drop-shadow-[2px_4px_5px_rgba(0,0,0,0.2)] leading-[0.85]">Closet</span>
+                                <span class="inline-block font-serif text-2xl sm:text-3xl font-bold text-[#B89758] drop-shadow-[1px_2px_2px_rgba(0,0,0,0.2)] -my-1">CR</span>
+                                <span class="block font-serif text-6xl sm:text-7xl font-bold text-[#7A1C1C] drop-shadow-[2px_4px_5px_rgba(0,0,0,0.2)] leading-[0.85]">Raro</span>
+                            </div>
+                        </div>
+
+                        <div class="absolute top-4 left-4 bg-raro-black text-white text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-1.5">
+                            MANIFESTO CLOSET RARO
+                        </div>
+
+                        <button onclick="triggerSingleUpload('manifesto')" title="Alterar foto da logo" class="absolute top-4 right-4 z-30 bg-white/95 hover:bg-black hover:text-white text-black px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest border border-black/15 shadow-sm flex items-center space-x-1.5 transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="1.8" d="M3 9a2 2 0 012-2h2l2-2h6l2 2h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+                            <span>TROCAR LOGO</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coluna Conceito & Calculadora TCC -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div>
+                        <p class="text-[11px] font-bold tracking-[0.22em] uppercase text-raro-burgundy mb-2">CONCEITO & SUSTENTABILIDADE</p>
+                        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight uppercase leading-none mb-5">
+                            CADA ROUPA TEM SUA HISTÓRIA E GANHA UM NOVO SIGNIFICADO.
+                        </h2>
+                        <p class="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                            O <strong>Closet Raro</strong> nasceu para ressignificar o consumo de moda. Em vez de produção em massa, selecionamos a dedo peças autênticas com qualidade superior, durabilidade e identidade visual marcante. Ao escolher uma peça de segunda mão, você reduz o impacto ambiental e garante um visual impossível de ser replicado.
+                        </p>
+                    </div>
+
+                    <!-- 3 Pilares -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
+                        <div class="bg-white p-5 border border-neutral-200">
+                            <span class="font-serif italic text-2xl font-bold text-raro-burgundy">01.</span>
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider mt-2 mb-1.5">EXCLUSIVIDADE 1/1</h3>
+                            <p class="text-xs text-neutral-500 leading-relaxed">Apenas uma unidade de cada peça no mundo. Garantiu, é só sua.</p>
+                        </div>
+                        <div class="bg-white p-5 border border-neutral-200">
+                            <span class="font-serif italic text-2xl font-bold text-raro-burgundy">02.</span>
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider mt-2 mb-1.5">CURADORIA RARA</h3>
+                            <p class="text-xs text-neutral-500 leading-relaxed">Garimpo rigoroso, higienização completa e inspeção de costura.</p>
+                        </div>
+                        <div class="bg-white p-5 border border-neutral-200">
+                            <span class="font-serif italic text-2xl font-bold text-raro-burgundy">03.</span>
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider mt-2 mb-1.5">MODA CIRCULAR</h3>
+                            <p class="text-xs text-neutral-500 leading-relaxed">Prolongamos o ciclo de vida das roupas, poupando água e CO₂.</p>
+                        </div>
+                    </div>
+
+                    <!-- Simulador Interativo de Impacto Ambiental (Diferencial TCC) -->
+                    <div class="bg-raro-black text-white p-6 sm:p-8">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <p class="text-[10px] font-bold tracking-[0.22em] uppercase text-raro-gold">IMPACTO AMBIENTAL POSITIVO</p>
+                                <h3 class="text-lg font-extrabold uppercase tracking-tight">SIMULE SUA ESCOLHA SUSTENTÁVEL</h3>
+                            </div>
+                            <span id="eco-pieces-label" class="text-xs font-bold uppercase tracking-widest bg-white/10 px-3 py-1">3 PEÇAS</span>
+                        </div>
+                        <input type="range" min="1" max="9" value="3" oninput="updateEcoCalculator(this.value)" 
+                               class="w-full accent-raro-gold cursor-pointer mb-6">
+                        <div class="grid grid-cols-3 gap-4 text-center border-t border-neutral-800 pt-5">
+                            <div>
+                                <p id="eco-water" class="text-xl sm:text-2xl font-extrabold text-raro-gold">7.500 L</p>
+                                <p class="text-[10px] uppercase tracking-wider text-neutral-400 mt-1">Água Economizada</p>
+                            </div>
+                            <div>
+                                <p id="eco-co2" class="text-xl sm:text-2xl font-extrabold text-white">18,6 kg</p>
+                                <p class="text-[10px] uppercase tracking-wider text-neutral-400 mt-1">CO₂ Evitado</p>
+                            </div>
+                            <div>
+                                <p id="eco-waste" class="text-xl sm:text-2xl font-extrabold text-white">1,8 kg</p>
+                                <p class="text-[10px] uppercase tracking-wider text-neutral-400 mt-1">Resíduo Têxtil Zero</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER EDITORIAL MINIMALISTA (ESTILO BERSHKA) -->
+    <footer class="bg-white text-raro-black pt-16 pb-10">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-neutral-200">
+                
+                <!-- Newsletter Drop Exclusivo -->
+                <div class="lg:col-span-5">
+                    <p class="text-xs font-extrabold uppercase tracking-[0.2em] mb-2">RECEBA ACESSO ANTECIPADO AOS DROPS</p>
+                    <p class="text-xs text-neutral-500 mb-5 max-w-sm">Como cada peça é única (1/1), quem está na lista VIP vê os garimpos 1 hora antes da vitrine abrir.</p>
+                    <form onsubmit="handleNewsletter(event)" class="flex max-w-md">
+                        <input type="email" required placeholder="SEU MELHOR E-MAIL" class="flex-1 border border-raro-black px-4 py-3 text-xs uppercase tracking-wider outline-none">
+                        <button type="submit" class="bg-raro-black text-white text-xs font-bold uppercase tracking-[0.18em] px-6 py-3 hover:bg-raro-burgundy transition">
+                            ENTRAR
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Links Rápidos -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <p class="font-extrabold uppercase tracking-[0.15em] mb-3">ACERVO</p>
+                    <ul class="space-y-2 text-neutral-600">
+                        <li><a href="#vitrine" onclick="filterProducts('all')" class="hover:text-black">Todas as Peças</a></li>
+                        <li><a href="#vitrine" onclick="filterProducts('Partes de Cima')" class="hover:text-black">Partes de Cima</a></li>
+                        <li><a href="#vitrine" onclick="filterProducts('Partes de Baixo')" class="hover:text-black">Partes de Baixo</a></li>
+                        <li><a href="#vitrine" onclick="filterProducts('Acessórios')" class="hover:text-black">Acessórios Y2K</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <p class="font-extrabold uppercase tracking-[0.15em] mb-3">BRECHÓ</p>
+                    <ul class="space-y-2 text-neutral-600">
+                        <li><a href="#manifesto" class="hover:text-black">Nossa História</a></li>
+                        <li><a href="#manifesto" class="hover:text-black">Sustentabilidade</a></li>
+                        <li><button onclick="openSizeGuide()" class="hover:text-black text-left">Guia de Medidas</button></li>
+                        <li><button onclick="showToast('Todas as peças passam por higienização profissional antes do envio.')" class="hover:text-black text-left">Higienização & Curadoria</button></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-3 space-y-2.5 text-xs">
+                    <p class="font-extrabold uppercase tracking-[0.15em] mb-3">PROJETO TCC</p>
+                    <p class="text-neutral-600 leading-relaxed">
+                        <strong>Closet Raro</strong> — Seu estilo é único.<br>
+                        Plataforma desenvolvida para apresentação de Trabalho de Conclusão de Curso (TCC) com foco em e-commerce de moda circular.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-500 uppercase tracking-widest">
+                <div class="flex items-center space-x-2">
+                    <span class="font-serif font-bold text-lg text-raro-burgundy normal-case">Closet Raro</span>
+                    <span>© 2026 — Todos os direitos reservados</span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <span>INSTAGRAM</span>
+                    <span>TIKTOK</span>
+                    <span>PINTEREST</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAIS E DRAWERS INTERATIVOS                                          -->
+    <!-- ===================================================================== -->
+
+    <!-- A. DRAWER MENU LATERAL ESQUERDO (ESTILO BERSHKA) -->
+    <div id="menu-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleMenuDrawer()" class="fixed inset-0 bg-black/45 backdrop-blur-xs transition-opacity"></div>
+        <aside class="relative w-full max-w-sm bg-white h-full z-10 flex flex-col justify-between p-6 sm:p-8 shadow-2xl overflow-y-auto">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-neutral-200">
+                    <span class="font-serif font-bold text-2xl text-raro-burgundy">Closet Raro</span>
+                    <button onclick="toggleMenuDrawer()" class="p-2 hover:opacity-60">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="1.6" d="M6 6l12 12M18 6L6 18"/></svg>
+                    </button>
+                </div>
+
+                <nav class="mt-8 space-y-5">
+                    <p class="text-[10px] font-bold tracking-[0.22em] uppercase text-neutral-400">CATEGORIAS</p>
+                    <a href="#vitrine" onclick="filterProducts('all'); toggleMenuDrawer()" class="block text-xl font-extrabold uppercase tracking-tight hover:text-raro-burgundy transition">VER TUDO (9)</a>
+                    <a href="#vitrine" onclick="filterProducts('Partes de Cima'); toggleMenuDrawer()" class="block text-xl font-extrabold uppercase tracking-tight hover:text-raro-burgundy transition">PARTES DE CIMA</a>
+                    <a href="#vitrine" onclick="filterProducts('Partes de Baixo'); toggleMenuDrawer()" class="block text-xl font-extrabold uppercase tracking-tight hover:text-raro-burgundy transition">PARTES DE BAIXO</a>
+                    <a href="#vitrine" onclick="filterProducts('Acessórios'); toggleMenuDrawer()" class="block text-xl font-extrabold uppercase tracking-tight hover:text-raro-burgundy transition">ACESSÓRIOS</a>
+                    
+                    <div class="pt-6 border-t border-neutral-200 space-y-4">
+                        <p class="text-[10px] font-bold tracking-[0.22em] uppercase text-neutral-400">UNIVERSO RARO</p>
+                        <a href="#manifesto" onclick="toggleMenuDrawer()" class="block text-sm font-bold uppercase tracking-wider hover:text-raro-burgundy">MANIFESTO & HISTÓRIA</a>
+                        <a href="#manifesto" onclick="toggleMenuDrawer()" class="block text-sm font-bold uppercase tracking-wider hover:text-raro-burgundy">IMPACTO SUSTENTÁVEL</a>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="pt-6 border-t border-neutral-200">
+                <p class="text-xs font-serif italic text-raro-burgundy text-lg">"Seu estilo é único."</p>
+                <p class="text-[11px] text-neutral-500 mt-1">Curadoria sustentável • Peças 1/1</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- B. MODAL DETALHES DO PRODUTO (QUICK VIEW + HISTÓRIA DA PEÇA) -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div onclick="closeProductModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="relative bg-white w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 shadow-2xl overflow-hidden z-10 border border-neutral-200">
+                <button onclick="closeProductModal()" aria-label="Fechar" class="absolute top-4 right-4 z-20 bg-white/90 hover:bg-black hover:text-white p-2 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="1.8" d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+
+                <!-- Foto Ampliada -->
+                <div class="md:col-span-6 bg-neutral-100 relative aspect-[3/4] md:aspect-auto">
+                    <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                    <span class="absolute top-4 left-4 bg-raro-black text-white text-[10px] font-bold tracking-[0.18em] uppercase px-3 py-1">
+                        PEÇA ÚNICA • 1/1
+                    </span>
+                    <button id="modal-upload-btn" class="absolute bottom-4 left-4 bg-white/95 hover:bg-black hover:text-white text-black px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-widest border border-black/15 shadow-md flex items-center space-x-1.5 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="1.8" d="M3 9a2 2 0 012-2h2l2-2h6l2 2h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+                        <span>ADICIONAR / TROCAR FOTO</span>
+                    </button>
+                </div>
+
+                <!-- Informações da Peça -->
+                <div class="md:col-span-6 p-6 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-2 text-[10px] font-bold tracking-[0.18em] uppercase text-raro-burgundy mb-2">
+                            <span id="modal-category">CATEGORIA</span>
+                            <span>•</span>
+                            <span id="modal-condition">ESTADO 10/10</span>
+                        </div>
+                        <h3 id="modal-title" class="text-2xl font-extrabold uppercase tracking-tight text-raro-black mb-2">Nome da Peça</h3>
+                        <p id="modal-price" class="text-xl font-bold text-raro-black mb-6">R$ 0,00</p>
+
+                        <!-- Tamanho Único -->
+                        <div class="mb-6">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-neutral-500 mb-2">TAMANHO DISPONÍVEL (EXEMPLAR ÚNICO)</p>
+                            <div class="inline-flex items-center border border-black px-4 py-2 text-xs font-extrabold uppercase">
+                                <span id="modal-size">M</span>
+                            </div>
+                            <p id="modal-measurements" class="text-xs text-neutral-500 mt-2">Medidas: ...</p>
+                        </div>
+
+                        <!-- História da Peça (Conceito Central) -->
+                        <div class="bg-raro-silk p-4 border-l-2 border-raro-burgundy mb-6">
+                            <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-raro-burgundy mb-1">A HISTÓRIA DESTA PEÇA</p>
+                            <p id="modal-story" class="text-xs text-neutral-700 leading-relaxed italic">...</p>
+                        </div>
+
+                        <!-- Impacto Ambiental da Peça -->
+                        <div class="flex items-center space-x-2 text-xs text-neutral-600 mb-6">
+                            <span class="text-raro-gold font-bold">♻</span>
+                            <span id="modal-eco">Economia estimada de 2.500L de água.</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <button id="modal-add-btn" class="w-full bg-raro-black text-white text-xs font-bold uppercase tracking-[0.2em] py-4 hover:bg-raro-burgundy transition">
+                            ADICIONAR À SACOLA (PEÇA ÚNICA)
+                        </button>
+                        <button id="modal-wish-btn" class="w-full border border-neutral-300 text-raro-black text-xs font-bold uppercase tracking-[0.18em] py-3 hover:border-black transition">
+                            SALVAR NOS FAVORITOS
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- C. DRAWER SACOLA DE COMPRAS (ESTILO BERSHKA) -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCartDrawer()" class="fixed inset-0 bg-black/45 backdrop-blur-xs"></div>
+        <aside class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white z-10 flex flex-col justify-between shadow-2xl">
+            <!-- Header Sacola -->
+            <div class="p-6 border-b border-neutral-200 flex items-center justify-between">
+                <div>
+                    <h3 class="text-sm font-extrabold uppercase tracking-[0.18em]">SUA SACOLA (<span id="drawer-cart-count">0</span>)</h3>
+                    <p class="text-[11px] text-neutral-500">Peças únicas sujeitas à disponibilidade imediata</p>
+                </div>
+                <button onclick="toggleCartDrawer()" class="p-2 hover:opacity-60">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="1.8" d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+
+            <!-- Lista de Itens -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-5">
+                <!-- Preenchido via JS -->
+            </div>
+
+            <!-- Footer Sacola (Cupom + Resumo + Finalizar) -->
+            <div id="cart-footer" class="p-6 border-t border-neutral-200 bg-raro-silk space-y-4 hidden">
+                <!-- Cupom -->
+                <div class="flex gap-2">
+                    <input type="text" id="coupon-input" placeholder="CUPOM (EX: RARO10)" class="flex-1 bg-white border border-neutral-300 px-3 py-2 text-xs uppercase tracking-wider outline-none focus:border-black">
+                    <button onclick="applyCoupon()" class="bg-neutral-900 text-white text-[11px] font-bold uppercase tracking-wider px-4 py-2 hover:bg-raro-burgundy transition">APLICAR</button>
+                </div>
+                <p id="coupon-feedback" class="text-[11px] hidden"></p>
+
+                <div class="space-y-1.5 text-xs pt-2">
+                    <div class="flex justify-between text-neutral-600">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">R$ 0,00</span>
+                    </div>
+                    <div id="discount-row" class="hidden flex justify-between text-raro-burgundy font-semibold">
+                        <span>Desconto (RARO10)</span>
+                        <span id="cart-discount">- R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between text-neutral-600">
+                        <span>Frete Sustentável</span>
+                        <span class="font-semibold text-black">GRÁTIS</span>
+                    </div>
+                    <div class="flex justify-between text-base font-extrabold uppercase pt-2 border-t border-neutral-300">
+                        <span>TOTAL</span>
+                        <span id="cart-total">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <button onclick="checkoutOrder()" class="w-full bg-raro-black text-white text-xs font-bold uppercase tracking-[0.2em] py-4 hover:bg-raro-burgundy transition">
+                    FINALIZAR COMPRA RARA
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- D. MODAL FAVORITOS -->
+    <div id="wishlist-modal" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleWishlistModal()" class="fixed inset-0 bg-black/45 backdrop-blur-xs"></div>
+        <div class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white z-10 p-6 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between pb-5 border-b border-neutral-200">
+                    <h3 class="text-sm font-extrabold uppercase tracking-[0.18em]">PEÇAS FAVORITAS</h3>
+                    <button onclick="toggleWishlistModal()" class="p-2 hover:opacity-60">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="1.8" d="M6 6l12 12M18 6L6 18"/></svg>
+                    </button>
+                </div>
+                <div id="wishlist-container" class="mt-6 space-y-4 max-h-[75vh] overflow-y-auto">
+                    <!-- Itens favoritos -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- E. TOAST DE NOTIFICAÇÃO MINIMALISTA (SEM ALERT) -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-raro-black text-white px-5 py-3.5 shadow-xl border-l-4 border-raro-gold flex items-center space-x-3 max-w-sm">
+        <span id="toast-message" class="text-xs font-bold uppercase tracking-wider">Peça adicionada à sacola!</span>
+    </div>
+
+    <!-- Input oculto para trocar a foto de qualquer anúncio individualmente -->
+    <input type="file" id="single-photo-input" accept="image/*" onchange="handleSinglePhotoChange(event)" class="hidden">
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA JAVASCRIPT DA LOJA CLOSET RARO                                 -->
+    <!-- ===================================================================== -->
+    <script>
+        // Gera visualização fiel SVG das peças enviadas caso os arquivos locais não estejam no servidor
+        function createEditorialArt(type) {
+            const bgSilkWarm = `<defs><linearGradient id="silkW" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5e6d3"/><stop offset="50%" stop-color="#e8d0b5"/><stop offset="100%" stop-color="#d8bc9c"/></linearGradient><linearGradient id="silkC" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7f6f4"/><stop offset="50%" stop-color="#eae7e1"/><stop offset="100%" stop-color="#dcd8d0"/></linearGradient></defs>`;
+            const arts = {
+                1: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">${bgSilkWarm}<rect width="600" height="800" fill="url(#silkC)"/><g transform="translate(130,95)"><path d="M70,10 L260,10 L285,320 L235,610 L175,610 L165,260 L150,610 L90,610 L45,320 Z" fill="#141414"/><path d="M235,10 L260,10 L285,320 L255,320 Z" fill="#f5f5f5"/><rect x="70" y="10" width="190" height="32" fill="#0a0a0a"/><path d="M110,15 Q75,65 105,95" stroke="#141414" stroke-width="6" fill="none"/><circle cx="155" cy="145" r="14" stroke="#ffffff" stroke-width="2.5" fill="none"/><text x="155" y="150" fill="#fff" font-size="14" font-family="serif" text-anchor="middle">A</text></g></svg>`,
+                2: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">${bgSilkWarm}<rect width="600" height="800" fill="url(#silkW)"/><g transform="translate(80,220)"><polygon points="80,140 220,40 380,190 240,290" fill="#181818"/><polygon points="110,130 220,55 330,165 220,240" fill="#f3e58d"/><polygon points="150,210 350,130 410,235 210,315" fill="#111111"/><circle cx="280" cy="222" r="7" fill="#d4af37"/><g transform="translate(30,95) rotate(-5)"><rect x="0" y="0" width="290" height="58" rx="8" fill="#0a0a0a"/><rect x="14" y="9" width="115" height="40" rx="5" fill="#1e1e1e"/><rect x="161" y="9" width="115" height="40" rx="5" fill="#1e1e1e"/></g></g></svg>`,
+                3: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">${bgSilkWarm}<rect width="600" height="800" fill="url(#silkC)"/><g transform="translate(75,100)"><path d="M135,30 L315,30 L425,150 L375,390 L330,375 L340,200 L340,600 L110,600 L110,200 L120,375 L75,390 L25,150 Z" fill="#c8cbd0"/><rect x="110" y="110" width="230" height="32" fill="#192538"/><rect x="110" y="146" width="230" height="5" fill="#9e2a2b"/><rect x="110" y="220" width="230" height="32" fill="#192538"/><rect x="110" y="256" width="230" height="5" fill="#9e2a2b"/><rect x="110" y="330" width="230" height="32" fill="#192538"/><rect x="110" y="440" width="230" height="32" fill="#192538"/><rect x="110" y="545" width="230" height="32" fill="#192538"/><polygon points="180,20 270,20 255,65 225,52 195,65" fill="#ffffff" stroke="#d1d5db"/><rect x="215" y="52" width="20" height="65" fill="#f3f4f6"/></g></svg>`,
+                4: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">${bgSilkWarm}<rect width="600" height="800" fill="url(#silkC)"/><g transform="translate(115,115)"><path d="M85,15 L135,15 Q185,75 235,15 L285,15 L335,170 L345,565 L25,565 L35,170 Z" fill="#0d74b8"/><path d="M135,15 Q185,75 235,15" stroke="#facc15" stroke-width="10" fill="none"/><path d="M135,15 Q185,75 235,15" stroke="#dc2626" stroke-width="4" fill="none"/><path d="M32,235 Q185,180 338,235 L340,295 Q185,240 30,295 Z" fill="#111111"/><path d="M32,235 Q185,180 338,235" stroke="#facc15" stroke-width="6" fill="none"/><path d="M30,295 Q185,240 340,295" stroke="#dc2626" stroke-width="6" fill="none"/><text x="185" y="268" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="22" letter-spacing="2" text-anchor="middle">HARD AND SOFT</text><text x="185" y="425" fill="#ffffff" stroke="#111111" stroke-width="4" font-family="sans-serif" font-weight="900" font-size="125" text-anchor="middle">01</text></g></svg>`,
+                5: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">${bgSilkWarm}<rect width="600" height="800" fill="url(#silkW)"/><g transform="translate(120,120) rotate(-6,180,280)"><path d="M70,20 L290,20 L345,450 L215,470 L180,260 L145,530 L15,510 Z" fill="#3a281d"/><rect x="70" y="20" width="220" height="36" fill="#2e1f16"/><circle cx="115" cy="38" r="7" fill="#d6c7b2" stroke="#1a110b" stroke-width="2"/><rect x="165" y="18" width="12" height="38" fill="#261911"/><rect x="245" y="18" width="12" height="38" fill="#261911"/></g></svg>`,
+                6: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">${bgSilkWarm}<rect width="600" height="800" fill="url(#silkW)"/><g transform="translate(80,235)"><path d="M110,15 Q220,38 330,15 L425,315 L255,355 L220,220 L185,355 L15,315 Z" fill="#e6e5e8"/><path d="M110,15 Q220,38 330,15 L335,52 Q220,72 105,52 Z" fill="#d8d7dc"/><line x1="220" y1="62" x2="220" y2="220" stroke="#c4c3c9" stroke-width="3"/></g></svg>`,
+                7: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">${bgSilkWarm}<rect width="600" height="800" fill="url(#silkC)"/><g transform="translate(120,115) rotate(-5,180,280)"><path d="M70,20 L290,20 L345,450 L215,470 L180,260 L145,530 L15,510 Z" fill="#2d472c"/><rect x="70" y="20" width="220" height="36" fill="#223821"/><circle cx="115" cy="38" r="7" fill="#cbbba0" stroke="#162415" stroke-width="2"/><rect x="165" y="18" width="12" height="38" fill="#1d301c"/><rect x="245" y="18" width="12" height="38" fill="#1d301c"/></g></svg>`,
+                8: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">${bgSilkWarm}<rect width="600" height="800" fill="url(#silkW)"/><g transform="translate(125,165)"><path d="M75,180 Q35,65 95,15 Q165,5 255,145" stroke="#a8c3d4" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M35,185 Q180,295 275,155 L325,315 Q245,455 55,395 Q10,335 35,185 Z" fill="#cde2ee"/><path d="M42,190 Q180,295 270,160" stroke="#7aa3bd" stroke-width="5" fill="none"/><rect x="65" y="195" width="18" height="10" rx="2" fill="#94a3b8" transform="rotate(25 65 195)"/></g></svg>`,
+                9: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">${bgSilkWarm}<rect width="600" height="800" fill="url(#silkW)"/><g transform="translate(115,175)"><path d="M55,215 Q85,15 195,10 Q285,15 315,215" stroke="#d8cca8" stroke-width="16" fill="none" stroke-linecap="round"/><rect x="38" y="210" width="295" height="145" rx="34" fill="#f2ead2" stroke="#dfd3b2" stroke-width="3"/><line x1="48" y1="224" x2="322" y2="224" stroke="#c5b489" stroke-width="4"/><line x1="185" y1="226" x2="185" y2="352" stroke="#e2d7b9" stroke-width="2"/><rect x="62" y="220" width="16" height="12" rx="2" fill="#9ca3af"/><circle cx="48" cy="216" r="8" stroke="#9ca3af" stroke-width="3" fill="none"/><circle cx="322" cy="216" r="8" stroke="#9ca3af" stroke-width="3" fill="none"/></g></svg>`
+            };
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(arts[type] || arts[1]);
+        }
+
+        // Catálogo oficial com as 9 peças enviadas pelo usuário
+        const products = [
+            {
+                id: 1,
+                name: "Calça Track Nylon Vintage Preta",
+                category: "Partes de Baixo",
+                price: 89.90,
+                size: "M (Único)",
+                condition: "10/10 • Impecável",
+                measurements: "Cintura 76–88cm (elástico) • Comprimento 102cm",
+                image: "WhatsApp Image 2026-11-26 at 19.38.01 (2).jpeg",
+                fallbackImage: createEditorialArt(1),
+                story: "Resgatada de um acervo esportivo dos anos 2000, com faixa lateral branca contrastante e bordado minimalista. Leve, urbana e cheia de atitude streetwear.",
+                eco: "Economia estimada de 2.700L de água potável."
+            },
+            {
+                id: 2,
+                name: "Óculos Retrô Retangular Noir + Case",
+                category: "Acessórios",
+                price: 65.00,
+                size: "Único",
+                condition: "10/10 • Com Estojo",
+                measurements: "Largura frontal 14,2cm • Haste 14cm • Proteção UV400",
+                image: "WhatsApp Image 2026-11-26 at 19.38.01 (1).jpeg",
+                fallbackImage: createEditorialArt(2),
+                story: "Design retangular clássico inspirado na estética Y2K, acompanha estojo rígido preto e flanela original amarela. O toque final de personalidade.",
+                eco: "Reuso consciente evita descarte de acetato e plástico."
+            },
+            {
+                id: 3,
+                name: "Polo Rugby Listrada Vintage Tommy",
+                category: "Partes de Cima",
+                price: 119.90,
+                size: "G (Único)",
+                condition: "9.5/10 • Raridade",
+                measurements: "Tórax 58cm • Comprimento 74cm",
+                image: "WhatsApp Image 2026-11-26 at 19.38.02 (4).jpeg",
+                fallbackImage: createEditorialArt(3),
+                story: "Peça autêntica de algodão encorpado com gola branca contrastante e listras em marinho, cinza mescla e bordô. Um clássico preppy que atravessa gerações.",
+                eco: "Economia estimada de 3.100L de água na produção de algodão."
+            },
+            {
+                id: 4,
+                name: "Regata Jersey Basquete Hard and Soft 01",
+                category: "Partes de Cima",
+                price: 79.90,
+                size: "G (Único)",
+                condition: "10/10 • Peça Destaque",
+                measurements: "Tórax 56cm • Comprimento 75cm",
+                image: "WhatsApp Image 2026-11-26 at 19.38.02 (3).jpeg",
+                fallbackImage: createEditorialArt(4),
+                story: "Estética streetwear vibrante em azul royal com detalhes em amarelo e vermelho, emblema bordado e numeração 01. Feita para ser protagonista no visual.",
+                eco: "Economia estimada de 2.200L de água e 6kg de CO₂."
+            },
+            {
+                id: 5,
+                name: "Bermuda Alfaiataria Linho Café",
+                category: "Partes de Baixo",
+                price: 94.90,
+                size: "40 (Único)",
+                condition: "10/10 • Curadoria Nobre",
+                measurements: "Cintura 82cm • Comprimento 51cm",
+                image: "WhatsApp Image 2026-11-26 at 19.38.02 (2).jpeg",
+                fallbackImage: createEditorialArt(5),
+                story: "Corte reto impecável em tecido rústico marrom café com botão tartaruga, perfeita para composições urbanas elegantes e atemporais.",
+                eco: "Economia estimada de 2.600L de água potável."
+            },
+            {
+                id: 6,
+                name: "Bermuda Moletom Off-White Minimal",
+                category: "Partes de Baixo",
+                price: 69.90,
+                size: "M (Único)",
+                condition: "10/10 • Higienizada",
+                measurements: "Cintura 74–86cm • Comprimento 49cm",
+                image: "WhatsApp Image 2026-11-26 at 19.38.02.jpeg",
+                fallbackImage: createEditorialArt(6),
+                story: "Conforto e estética clean em moletom encorpado off-white, garimpada e higienizada com cuidado. Base neutra essencial para o dia a dia.",
+                eco: "Economia estimada de 2.400L de água potável."
+            },
+            {
+                id: 7,
+                name: "Bermuda Alfaiataria Verde Musgo",
+                category: "Partes de Baixo",
+                price: 94.90,
+                size: "42 (Único)",
+                condition: "10/10 • Curadoria Nobre",
+                measurements: "Cintura 86cm • Comprimento 52cm",
+                image: "WhatsApp Image 2026-11-26 at 19.38.01 (4).jpeg",
+                fallbackImage: createEditorialArt(7),
+                story: "Textura diferenciada em tom verde floresta profundo, peça versátil que transita facilmente do casual despojado ao alinhado moderno.",
+                eco: "Economia estimada de 2.600L de água potável."
+            },
+            {
+                id: 8,
+                name: "Bolsa Baguete Nylon Azul Celeste Y2K",
+                category: "Acessórios",
+                price: 74.90,
+                size: "Único",
+                condition: "10/10 • Ícone Y2K",
+                measurements: "Largura 26cm • Altura 15cm • Alça de ombro",
+                image: "WhatsApp Image 2026-11-26 at 19.38.01 (3).jpeg",
+                fallbackImage: createEditorialArt(8),
+                story: "Ícone absoluto dos anos 2000 em nylon acetinado azul pastel com alça de ombro estruturada. Traz o charme nostálgico de volta às ruas.",
+                eco: "Economia estimada de 1.900L de água e redução de resíduos."
+            },
+            {
+                id: 9,
+                name: "Bolsa Baguete Creme Manteiga Y2K",
+                category: "Acessórios",
+                price: 79.90,
+                size: "Único",
+                condition: "10/10 • Curadoria Y2K",
+                measurements: "Largura 27cm • Altura 14cm • Ferragens prata",
+                image: "WhatsApp Image 2026-11-26 at 19.38.01 (5).jpeg",
+                fallbackImage: createEditorialArt(9),
+                story: "Shape baguete clássico em tom creme manteiga suave com zíper superior e argolas metálicas. Neutra, sofisticada e pronta para elevar qualquer look.",
+                eco: "Economia estimada de 1.900L de água e reuso consciente."
+            }
+        ];
+
+        // Estado da Aplicação
+        let currentCategory = 'all';
+        let currentSort = 'featured';
+        let searchQuery = '';
+        let cart = []; // Máximo 1 unidade por peça (brechó 1/1)
+        let wishlist = [];
+        let discountApplied = false;
+
+        // Formatar Moeda BRL
+        function formatBRL(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // Renderizar Vitrine Estilo Bershka
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-search');
+
+            let filtered = products.filter(p => {
+                const matchCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                    p.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            if (currentSort === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const inCart = cart.some(item => item.id === product.id);
+                const isFav = wishlist.includes(product.id);
+                const safeAlt = product.name.replace(/['"]/g, '');
+
+                return `
+                <article class="product-card group flex flex-col">
+                    <!-- Container da Foto 3:4 -->
+                    <div class="relative aspect-[3/4] bg-neutral-100 overflow-hidden cursor-pointer" onclick="openProductModal(${product.id})">
+                        <img src="${product.image}" 
+                             alt="${safeAlt}" 
+                             onerror="this.onerror=null; this.src='${product.fallbackImage}';"
+                             class="product-img w-full h-full object-cover transition-transform duration-700 ease-out">
+                        
+                        <!-- Selo Peça Única 1/1 -->
+                        <span class="absolute top-2.5 left-2.5 bg-white/95 text-raro-black text-[9px] sm:text-[10px] font-extrabold tracking-[0.16em] uppercase px-2.5 py-1 border border-black/10">
+                            PEÇA ÚNICA • 1/1
+                        </span>
+
+                        <!-- Botão Favoritar -->
+                        <button onclick="event.stopPropagation(); toggleWishlist(${product.id})" 
+                                aria-label="Favoritar ${product.name}"
+                                class="absolute top-2.5 right-2.5 w-8 h-8 bg-white/90 hover:bg-white flex items-center justify-center transition">
+                            <svg class="w-4 h-4 ${isFav ? 'fill-raro-burgundy stroke-raro-burgundy' : 'stroke-black fill-none'}" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" d="M12 20.5l-1.45-1.32C5.4 14.36 2 11.28 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.78-3.4 6.86-8.55 11.68L12 20.5z"/>
+                            </svg>
+                        </button>
+
+                        <!-- Botão Adicionar / Trocar Foto Direto no Anúncio -->
+                        <button onclick="event.stopPropagation(); triggerSingleUpload(${product.id})" 
+                                title="Adicionar ou trocar foto deste anúncio"
+                                aria-label="Adicionar foto para ${safeAlt}"
+                                class="absolute top-12 right-2.5 bg-white/95 hover:bg-black hover:text-white text-raro-black px-2 py-1.5 border border-black/15 shadow-xs flex items-center space-x-1 text-[9px] font-extrabold uppercase tracking-wider transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-width="1.8" d="M3 9a2 2 0 012-2h2l2-2h6l2 2h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                <circle cx="12" cy="13" r="3"/>
+                            </svg>
+                            <span class="hidden sm:inline">FOTO</span>
+                        </button>
+
+                        <!-- Botão Quick-Add Estilo Bershka -->
+                        <button onclick="event.stopPropagation(); addToCart(${product.id})"
+                                class="quick-add-btn opacity-100 lg:opacity-0 lg:translate-y-2 transition-all duration-300 absolute bottom-2.5 right-2.5 left-2.5 sm:left-auto ${inCart ? 'bg-raro-burgundy text-white' : 'bg-white/95 hover:bg-raro-black hover:text-white text-raro-black'} text-[10px] font-extrabold tracking-[0.16em] uppercase px-3.5 py-2.5 shadow-sm border border-black/10 flex items-center justify-center space-x-1.5">
+                            <span>${inCart ? '✓ NA SACOLA' : '+ ADICIONAR'}</span>
+                        </button>
+                    </div>
+
+                    <!-- Informações Abaixo da Foto (Minimalista Bershka) -->
+                    <div class="pt-3 flex flex-col justify-between flex-1 cursor-pointer" onclick="openProductModal(${product.id})">
+                        <div>
+                            <div class="flex items-center justify-between text-[10px] font-bold tracking-[0.12em] uppercase text-neutral-400 mb-0.5">
+                                <span>${product.category}</span>
+                                <span class="text-raro-burgundy">TAM: ${product.size}</span>
+                            </div>
+                            <h3 class="text-xs sm:text-[13px] font-semibold uppercase tracking-wide text-raro-black group-hover:underline leading-snug">
+                                ${product.name}
+                            </h3>
+                        </div>
+                        <p class="text-xs sm:text-sm font-extrabold text-raro-black mt-1.5">
+                            ${formatBRL(product.price)}
+                        </p>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // Carregamento instantâneo de fotos reais selecionadas pelo usuário no navegador
+        function handleBulkPhotoUpload(event) {
+            const files = Array.from(event.target.files);
+            if (!files.length) return;
+
+            let matchedCount = 0;
+            files.forEach(file => {
+                const url = URL.createObjectURL(file);
+                if (file.name.includes('19.38.03.jpg')) {
+                    const heroImg = document.getElementById('hero-logo-img');
+                    heroImg.src = url;
+                    heroImg.style.display = 'block';
+                    document.getElementById('hero-fallback').classList.add('hidden');
+                    matchedCount++;
+                } else if (file.name.includes('19.38.03 (1)')) {
+                    const manImg = document.getElementById('manifesto-logo-img');
+                    manImg.src = url;
+                    manImg.style.display = 'block';
+                    document.getElementById('manifesto-logo-fallback').classList.add('hidden');
+                    matchedCount++;
+                } else {
+                    const prod = products.find(p => p.image === file.name);
+                    if (prod) {
+                        prod.image = url;
+                        matchedCount++;
+                    }
+                }
+            });
+
+            renderProducts();
+            updateCartUI();
+            showToast(matchedCount > 0 ? `${matchedCount} foto(s) reais carregadas na vitrine!` : "Selecione os arquivos WhatsApp Image originais para vincular.");
+        }
+
+        // Upload individual por anúncio (ou capa/logo) com salvamento automático no navegador
+        let activeUploadTarget = null;
+
+        function triggerSingleUpload(targetId) {
+            activeUploadTarget = targetId;
+            const input = document.getElementById('single-photo-input');
+            input.value = '';
+            input.click();
+        }
+
+        function handleSinglePhotoChange(event) {
+            const file = event.target.files[0];
+            if (!file || activeUploadTarget === null) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+
+                if (activeUploadTarget === 'hero') {
+                    applyBrandImage('hero', dataUrl);
+                    try { localStorage.setItem('closet_raro_hero', dataUrl); } catch (err) {}
+                    showToast("Foto da capa atualizada!");
+                } else if (activeUploadTarget === 'manifesto') {
+                    applyBrandImage('manifesto', dataUrl);
+                    try { localStorage.setItem('closet_raro_manifesto', dataUrl); } catch (err) {}
+                    showToast("Foto da logo atualizada!");
+                } else {
+                    const product = products.find(p => p.id === activeUploadTarget);
+                    if (product) {
+                        product.image = dataUrl;
+                        try { localStorage.setItem(`closet_raro_prod_${product.id}`, dataUrl); } catch (err) {}
+                        renderProducts();
+                        updateCartUI();
+                        // Atualiza também o modal caso esteja aberto
+                        const modal = document.getElementById('product-modal');
+                        if (!modal.classList.contains('hidden')) {
+                            document.getElementById('modal-img').src = dataUrl;
+                        }
+                        showToast(`Foto adicionada em "${product.name}"!`);
+                    }
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyBrandImage(section, src) {
+            if (section === 'hero') {
+                const heroImg = document.getElementById('hero-logo-img');
+                heroImg.src = src;
+                heroImg.style.display = 'block';
+                document.getElementById('hero-fallback').classList.add('hidden');
+            } else if (section === 'manifesto') {
+                const manImg = document.getElementById('manifesto-logo-img');
+                manImg.src = src;
+                manImg.style.display = 'block';
+                document.getElementById('manifesto-logo-fallback').classList.add('hidden');
+            }
+        }
+
+        function loadSavedPhotos() {
+            try {
+                const savedHero = localStorage.getItem('closet_raro_hero');
+                if (savedHero) applyBrandImage('hero', savedHero);
+
+                const savedManifesto = localStorage.getItem('closet_raro_manifesto');
+                if (savedManifesto) applyBrandImage('manifesto', savedManifesto);
+
+                products.forEach(p => {
+                    const savedProd = localStorage.getItem(`closet_raro_prod_${p.id}`);
+                    if (savedProd) p.image = savedProd;
+                });
+            } catch (err) {}
+        }
+
+        // Filtros e Ordenação
+        function filterProducts(category) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.remove('bg-neutral-100', 'text-raro-black');
+                    btn.classList.add('bg-raro-black', 'text-white');
+                } else {
+                    btn.classList.remove('bg-raro-black', 'text-white');
+                    btn.classList.add('bg-neutral-100', 'text-raro-black');
+                }
+            });
+            renderProducts();
+        }
+
+        function sortProducts(sortValue) {
+            currentSort = sortValue;
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val;
+            renderProducts();
+        }
+
+        function focusSearch() {
+            const input = document.getElementById('search-input');
+            input.focus();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            filterProducts('all');
+        }
+
+        // Modal de Produto (Quick View)
+        function openProductModal(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            const modalImg = document.getElementById('modal-img');
+            modalImg.src = product.image;
+            modalImg.onerror = function() { this.onerror = null; this.src = product.fallbackImage; };
+            document.getElementById('modal-category').textContent = product.category;
+            document.getElementById('modal-condition').textContent = product.condition;
+            document.getElementById('modal-title').textContent = product.name;
+            document.getElementById('modal-price').textContent = formatBRL(product.price);
+            document.getElementById('modal-size').textContent = product.size;
+            document.getElementById('modal-measurements').textContent = "Medidas: " + product.measurements;
+            document.getElementById('modal-story').textContent = `"${product.story}"`;
+            document.getElementById('modal-eco').textContent = product.eco;
+
+            const addBtn = document.getElementById('modal-add-btn');
+            const inCart = cart.some(item => item.id === product.id);
+            addBtn.textContent = inCart ? "PEÇA JÁ ESTÁ NA SUA SACOLA ✓" : "ADICIONAR À SACOLA (PEÇA ÚNICA)";
+            addBtn.onclick = () => {
+                addToCart(product.id);
+                closeProductModal();
+                toggleCartDrawer(true);
+            };
+
+            const wishBtn = document.getElementById('modal-wish-btn');
+            wishBtn.onclick = () => toggleWishlist(product.id);
+
+            const uploadBtn = document.getElementById('modal-upload-btn');
+            uploadBtn.onclick = () => triggerSingleUpload(product.id);
+
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        // Carrinho / Sacola (Regra de Brechó: máximo 1 unidade por peça única)
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            const exists = cart.some(item => item.id === id);
+            if (exists) {
+                showToast("Esta é uma peça única (1/1) e já está na sua sacola!");
+                toggleCartDrawer(true);
+                return;
+            }
+
+            cart.push(product);
+            updateCartUI();
+            renderProducts();
+            showToast(`"${product.name}" reservada na sacola!`);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+            renderProducts();
+        }
+
+        function updateCartUI() {
+            const countBadge = document.getElementById('cart-count');
+            const drawerCount = document.getElementById('drawer-cart-count');
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+
+            countBadge.textContent = cart.length;
+            drawerCount.textContent = cart.length;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <p class="text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 mb-2">SUA SACOLA ESTÁ VAZIA</p>
+                        <p class="text-xs text-neutral-500 max-w-xs mb-6">Explore nossas 9 peças exclusivas garimpadas e encontre a que conta a sua história.</p>
+                        <button onclick="toggleCartDrawer()" class="bg-raro-black text-white text-[11px] font-bold uppercase tracking-widest px-6 py-3">EXPLORAR ACERVO</button>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            container.innerHTML = cart.map(item => `
+                <div class="flex gap-4 pb-4 border-b border-neutral-200">
+                    <img src="${item.image}" onerror="this.onerror=null; this.src='${item.fallbackImage}';" alt="${item.name}" class="w-20 h-28 object-cover bg-neutral-100 flex-shrink-0">
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h4 class="text-xs font-bold uppercase tracking-wide leading-snug">${item.name}</h4>
+                                <button onclick="removeFromCart(${item.id})" class="text-[10px] text-neutral-400 hover:text-black uppercase underline">Remover</button>
+                            </div>
+                            <p class="text-[11px] text-neutral-500 mt-1">TAM: ${item.size}</p>
+                            <span class="inline-block mt-1 text-[9px] font-bold uppercase tracking-widest bg-raro-silk text-raro-burgundy px-2 py-0.5 border border-raro-burgundy/20">
+                                Última e única peça (1/1)
+                            </span>
+                        </div>
+                        <p class="text-xs font-extrabold">${formatBRL(item.price)}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            const subtotal = cart.reduce((acc, item) => acc + item.price, 0);
+            const discount = discountApplied ? subtotal * 0.10 : 0;
+            const total = subtotal - discount;
+
+            document.getElementById('cart-subtotal').textContent = formatBRL(subtotal);
+            if (discountApplied) {
+                document.getElementById('discount-row').classList.remove('hidden');
+                document.getElementById('cart-discount').textContent = `- ${formatBRL(discount)}`;
+            } else {
+                document.getElementById('discount-row').classList.add('hidden');
+            }
+            document.getElementById('cart-total').textContent = formatBRL(total);
+        }
+
+        function applyCoupon() {
+            const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+            const feedback = document.getElementById('coupon-feedback');
+            feedback.classList.remove('hidden');
+
+            if (code === 'RARO10') {
+                discountApplied = true;
+                feedback.textContent = "✓ Cupom RARO10 aplicado (10% OFF)!";
+                feedback.className = "text-[11px] font-semibold text-emerald-700";
+                updateCartUI();
+            } else {
+                discountApplied = false;
+                feedback.textContent = "Cupom inválido. Experimente usar RARO10.";
+                feedback.className = "text-[11px] font-semibold text-raro-burgundy";
+                updateCartUI();
+            }
+        }
+
+        function checkoutOrder() {
+            const total = document.getElementById('cart-total').textContent;
+            const count = cart.length;
+            cart = [];
+            discountApplied = false;
+            updateCartUI();
+            renderProducts();
+            toggleCartDrawer(false);
+            showToast(`Pedido confirmado (${count} peça(s) • ${total})! Obrigado por apoiar a moda circular.`);
+        }
+
+        // Favoritos (Wishlist)
+        function toggleWishlist(id) {
+            const idx = wishlist.indexOf(id);
+            if (idx > -1) {
+                wishlist.splice(idx, 1);
+                showToast("Removido dos favoritos.");
+            } else {
+                wishlist.push(id);
+                showToast("Salvo nos seus favoritos!");
+            }
+            updateWishlistUI();
+            renderProducts();
+        }
+
+        function updateWishlistUI() {
+            const badge = document.getElementById('wishlist-count');
+            const container = document.getElementById('wishlist-container');
+
+            if (wishlist.length > 0) {
+                badge.classList.remove('hidden');
+                badge.textContent = wishlist.length;
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            if (wishlist.length === 0) {
+                container.innerHTML = `<p class="text-xs text-neutral-500 text-center py-10 uppercase tracking-wider">Você ainda não favoritou nenhuma peça única.</p>`;
+                return;
+            }
+
+            container.innerHTML = wishlist.map(id => {
+                const p = products.find(item => item.id === id);
+                return `
+                <div class="flex gap-3 pb-3 border-b border-neutral-200 items-center">
+                    <img src="${p.image}" onerror="this.onerror=null; this.src='${p.fallbackImage}';" class="w-16 h-20 object-cover">
+                    <div class="flex-1">
+                        <h4 class="text-xs font-bold uppercase">${p.name}</h4>
+                        <p class="text-xs font-extrabold mt-0.5">${formatBRL(p.price)}</p>
+                        <div class="flex gap-3 mt-2">
+                            <button onclick="addToCart(${p.id}); toggleWishlistModal()" class="text-[10px] font-bold uppercase underline text-raro-burgundy">Mover p/ Sacola</button>
+                            <button onclick="toggleWishlist(${p.id})" class="text-[10px] uppercase text-neutral-400">Remover</button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // Drawers Toggle
+        function toggleMenuDrawer() {
+            document.getElementById('menu-drawer').classList.toggle('hidden');
+        }
+
+        function toggleCartDrawer(forceOpen) {
+            const drawer = document.getElementById('cart-drawer');
+            if (typeof forceOpen === 'boolean') {
+                forceOpen ? drawer.classList.remove('hidden') : drawer.classList.add('hidden');
+            } else {
+                drawer.classList.toggle('hidden');
+            }
+        }
+
+        function toggleWishlistModal() {
+            updateWishlistUI();
+            document.getElementById('wishlist-modal').classList.toggle('hidden');
+        }
+
+        // Calculadora Sustentável (TCC)
+        function updateEcoCalculator(pieces) {
+            const count = parseInt(pieces, 10);
+            document.getElementById('eco-pieces-label').textContent = `${count} ${count === 1 ? 'PEÇA' : 'PEÇAS'}`;
+            document.getElementById('eco-water').textContent = `${(count * 2500).toLocaleString('pt-BR')} L`;
+            document.getElementById('eco-co2').textContent = `${(count * 6.2).toFixed(1).replace('.', ',')} kg`;
+            document.getElementById('eco-waste').textContent = `${(count * 0.6).toFixed(1).replace('.', ',')} kg`;
+        }
+
+        // Guia de Medidas & Newsletter
+        function openSizeGuide() {
+            showToast("Todas as peças possuem medidas reais em cm na descrição individual!");
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast("Você entrou para a Lista VIP do próximo Drop Closet Raro!");
+        }
+
+        // Toast Feedback
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3400);
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedPhotos();
+            renderProducts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
